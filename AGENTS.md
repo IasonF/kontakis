@@ -27,13 +27,14 @@ Validate every change with `npm run build` (must finish without errors). For vis
 - Deployed by **Cloudflare** from `main` of `IasonF/kontakis` (Git integration; settings live in the Cloudflare dashboard). DNS and email routing (`info@`) are on Cloudflare. Pushing to `main` publishes the site.
 - Build command `npm run build`, output directory `_site`.
 - `src/_redirects` is copied to `_site/_redirects` (Cloudflare redirect rules). Keep a redirect when removing or renaming a URL.
+- `src/_headers` is copied to `_site/_headers`: security headers (HSTS, CSP, frame/permissions policies), `noindex` on `kontakis.pages.dev`, and long cache for fonts/images/vendor CSS. Any new external origin (scripts, iframes, form targets, images) must be added to the CSP or it will be blocked. Images are cached for 30 days, so give replaced photos a new filename.
 - `_site/404.html` makes Cloudflare return real 404s instead of serving the homepage for unknown paths.
 - Cloudflare rewrites `mailto:` links with Email Address Obfuscation, so live HTML differs slightly from `_site/`.
 
 ## Layout
 
 ```
-eleventy.config.js        Passthrough copies (assets, vendor CSS, fonts, _redirects), "portfolios" collection sorted by `order`, global `year`
+eleventy.config.js        Passthrough copies (assets, vendor CSS, fonts, _redirects, _headers), "portfolios" collection sorted by `order`, global `year`
 src/
   _data/site.json         Business facts: name, URL, address, geo, phones, email, Maps link/embed. Single source of truth.
   _data/nav.json          Main navigation links
@@ -44,7 +45,7 @@ src/
   _includes/layouts/      homepage, about, portfolio (services list), projectSingle (service page), contact
   index.md about.md contact.md portfolio.md   Pages (copy and SEO fields in front matter)
   portfolio/N-slug.md     One file per service; portfolio.json sets layout + "portfolios" tag
-  404.njk sitemap.njk robots.njk _redirects
+  404.njk sitemap.njk robots.njk _redirects _headers
 assets/                   Copied as-is (css, js, images)
 _site/                    Build output (gitignored)
 ```
