@@ -1,0 +1,21 @@
+{
+  "name": "Kontakis Auto Service",
+  "url": "https://www.kontakis-service.com",
+  "description": "Συνεργείο αυτοκινήτων στο Μοσχάτο. Ο Σπύρος Κοντάκης προσφέρει επαγγελματικές υπηρεσίες συντήρησης και επισκευής αυτοκινήτων, με ειδίκευση στο group VAG.",
+  "image": "/assets/images/projects/spyros.jpg",
+  "owner": "Σπύρος Κοντάκης",
+  "address": {
+    "street": "Αγ. Σαράντα 4",
+    "postcode": "183 46",
+    "city": "Μοσχάτο",
+    "country": "GR"
+  },
+  "geo": { "lat": 37.9562221, "lng": 23.6816681 },
+  "mapsLink": "https://maps.app.goo.gl/4rGVQKHV2rqFYG4N6",
+  "mapsEmbed": "https://www.google.com/maps?q=Ag.+Saranta+4,+Moschato+183+46,+Greece&z=16&output=embed",
+  "phones": [
+    { "display": "693 254 2193", "tel": "+306932542193", "label": "Κινητό" },
+    { "display": "213 048 7612", "tel": "+302130487612", "label": "Σταθερό" }
+  ],
+  "email": "info@kontakis-service.com"
+}

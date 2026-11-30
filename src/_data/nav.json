@@ -1,7 +1,8 @@
 {
-  "navLogo":"/assets/images/logo.png",
-  "navLinks":["home","about","portfolio"],
-  "navLinksText":["Αρχική","Σχετικά με Εμάς","Υπηρεσίες"],
-  "navBtnLink":"contact",
-  "navBtnText":"Επικοινωνία"
+  "links": [
+    { "url": "/", "text": "Αρχική" },
+    { "url": "/portfolio/", "text": "Υπηρεσίες" },
+    { "url": "/about/", "text": "Σχετικά με εμάς" },
+    { "url": "/contact/", "text": "Επικοινωνία" }
+  ]
 }

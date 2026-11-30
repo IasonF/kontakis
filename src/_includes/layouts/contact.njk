@@ -1,51 +1,61 @@
 {% extends "base.njk" %}
 
 {% block content %}
-    <section class="site-contact">
-      <div class="container">
-        <div class="row">
-          <div class="col-lg-5">
-            <h1 class="site-contact-title">
-              {{title}}<span>{{subTitle}}</span>
-            </h1>
-          </div>
-          <div class="col-lg-6 ml-auto">
-            <div class="site-contact-form">
-              <h4>{{formTitle}}</h4>
-              <form method="POST" action="https://api.web3forms.com/submit">
-                <input type="hidden" name="access_key" value="f3c2d3cd-1e91-41cc-af62-ba6505e0e4cf">
-                <div class="row">
-                  <div class="col-lg-6">
-                    <input type="text" class="form-control" name="first-name" id="first-name" placeholder="Όνομα" required>
-                  </div>
-                  <div class="col-lg-6">
-                    <input type="text" class="form-control" name="phone" id="phone" placeholder="Τηλέφωνο" required>
-                  </div>
-                  <div class="col-lg-6">
-                    <input type="email" class="form-control" name="email" id="email" placeholder="Email" required>
-                  </div>
-                  <div class="col-lg-6">
-                    <input type="text" class="form-control" name="car-brand" id="car-brand" placeholder="Μάρκα Οχήματος" required>
-                  </div>
-                  <div class="col-12">
-                    <textarea class="form-control" name="description" id="description" rows="6" placeholder="Περιγραφή Εργασιών/Σχόλια" required></textarea>
-                  </div>
-                  <div class="col-12">
-                    <button type="submit" class="btn btn-primary">
-                      <span class="btn-area">
-                        <span data-text="{{btnText}}">
-                          {{btnText}}
-                        </span>
-                      </span>
-                    </button>
-                  </div>
-                </div>
-              </form>
+<section class="contact">
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-5">
+        <h1>{{ heading }}</h1>
+        <p class="lead-text">{{ intro }}</p>
+        <ul class="contact-phones">
+          {%- for phone in site.phones %}
+          <li>
+            <span>{{ phone.label }}</span>
+            <a href="tel:{{ phone.tel }}">{{ phone.display }}</a>
+          </li>
+          {%- endfor %}
+        </ul>
+        <p class="contact-meta">
+          <a href="mailto:{{ site.email }}">{{ site.email }}</a><br>
+          <a href="{{ site.mapsLink }}" target="_blank" rel="noopener">{{ site.address.street }}, {{ site.address.postcode }} {{ site.address.city }}</a>
+        </p>
+      </div>
+      <div class="col-lg-6 offset-lg-1">
+        <form class="contact-form" method="POST" action="https://api.web3forms.com/submit">
+          <h2>{{ formTitle }}</h2>
+          <input type="hidden" name="access_key" value="f3c2d3cd-1e91-41cc-af62-ba6505e0e4cf">
+          <input type="hidden" name="subject" value="Νέο μήνυμα από το kontakis-service.com">
+          <input type="checkbox" name="botcheck" class="d-none" tabindex="-1" autocomplete="off">
+          <div class="row g-4">
+            <div class="col-md-6">
+              <label class="form-label" for="first-name">Όνομα</label>
+              <input type="text" class="form-control" name="first-name" id="first-name" autocomplete="name" required>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label" for="phone">Τηλέφωνο</label>
+              <input type="tel" class="form-control" name="phone" id="phone" autocomplete="tel" required>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label" for="email">Email</label>
+              <input type="email" class="form-control" name="email" id="email" autocomplete="email" required>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label" for="car-brand">Μάρκα και μοντέλο</label>
+              <input type="text" class="form-control" name="car-brand" id="car-brand" required>
+            </div>
+            <div class="col-12">
+              <label class="form-label" for="description">Τι χρειάζεται το αυτοκίνητο;</label>
+              <textarea class="form-control" name="description" id="description" rows="5" required></textarea>
+            </div>
+            <div class="col-12">
+              <button type="submit" class="button button--primary">{{ btnText }}</button>
             </div>
           </div>
-        </div>
+        </form>
       </div>
-    </section>
+    </div>
+  </div>
+</section>
 {% endblock %}
 
 {% block workTogether %}{% endblock %}

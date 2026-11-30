@@ -1,21 +1,25 @@
 {% extends "base.njk" %}
 
 {% block content %}
-<section class="site-hero about-hero">
+<section class="page-header">
   <div class="container">
-    <div class="row">
-      <div class="col-12 text-center">
-        <img src="/assets/images/Main Logo.svg" alt="Main Logo">
-      </div>
-    </div>
+    <h1>{{ title }}</h1>
   </div>
 </section>
 
-<section class="site-about-description">
+<section class="about">
   <div class="container">
-    <div class="row">
-      <div class="col-12 text-center">
-        <p>{{ content | safe }}</p>
+    <div class="row g-5">
+      <div class="col-lg-7 about-text">
+        {{ content | safe }}
+      </div>
+      <div class="col-lg-5">
+        <h2 class="task-label">{{ expertise.title }}</h2>
+        <ul class="task-list task-list--full">
+          {%- for item in expertise.expertIn %}
+          <li>{{ item }}</li>
+          {%- endfor %}
+        </ul>
       </div>
     </div>
   </div>

@@ -1,52 +1,40 @@
 {% extends "base.njk" %}
 
 {% block content %}
-
-    <section class="site-project-single-section">
-      <div class="container">
-        <div class="row">
-          <div class="col-lg-8 mx-auto">
-            <div class="site-project-single">
-              <h1>
-                {{title}}
-              </h1>
-              <div class="site-project-single-description">
-                {{content | safe}}
-              </div>
-              <div class="site-project-single-image">
-                <img src="{{featureImg1}}" alt="project image">
-              </div>
-              {% if collections.portfolios %}
-              {% set nextPost = collections.portfolios | getNextCollectionItem(page) %}
-              {% set previousPost = collections.portfolios | getPreviousCollectionItem(page) %}
-
-              <div class="site-project-single-action d-flex justify-content-between">
-                {% if previousPost%}
-                <a href="{{previousPost.url}}">
-                  <img class="rev" src="/assets/images/to-top.svg" alt="next project">
-                  <span class="link-area">
-                    <span data-text="{{previousPost.data.title}}">
-                      Προηγούμενο
-                    </span>
-                  </span>
-                </a>
-                {% endif %}
-                {% if nextPost %}
-                <a href="{{nextPost.url}}">
-                  <span class="link-area">
-                    <span data-text="{{nextPost.data.title}}">
-                      Επόμενο
-                    </span>
-                  </span>
-                  <img src="/assets/images/to-top.svg" alt="next project">
-                </a>
-                {% endif %}
-              </div>
-              {% endif %}
-            </div>
-          </div>
+<article class="service-single">
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-7">
+        <p class="breadcrumb-link"><a href="/portfolio/">Υπηρεσίες</a></p>
+        <h1>{{ title }}</h1>
+        <p class="lead-text">{{ description }}</p>
+        <h2 class="task-label">Ενδεικτικές εργασίες</h2>
+        <ul class="task-list task-list--full">
+          {%- for task in tasks %}
+          <li>{{ task }}</li>
+          {%- endfor %}
+        </ul>
+        {{ content | safe }}
+        <div class="actions">
+          <a class="button button--primary" href="tel:{{ site.phones[0].tel }}">Κλήση {{ site.phones[0].display }}</a>
+          <a class="button button--ghost" href="/contact/">Φόρμα επικοινωνίας</a>
         </div>
       </div>
-    </section>
+      <div class="col-lg-5">
+        <img class="service-single-photo" src="{{ featureImg1 }}" alt="Ο Σπύρος Κοντάκης στο συνεργείο" width="600" height="797" loading="lazy">
+      </div>
+    </div>
 
+    {%- set previousPost = collections.portfolios | getPreviousCollectionItem(page) %}
+    {%- set nextPost = collections.portfolios | getNextCollectionItem(page) %}
+    <nav class="pager" aria-label="Άλλες υπηρεσίες">
+      {%- if previousPost %}
+      <a class="pager-prev" href="{{ previousPost.url }}"><span>Προηγούμενη</span>{{ previousPost.data.title }}</a>
+      {%- endif %}
+      {%- if nextPost %}
+      <a class="pager-next" href="{{ nextPost.url }}"><span>Επόμενη</span>{{ nextPost.data.title }}</a>
+      {%- endif %}
+    </nav>
+  </div>
+</article>
 {% endblock %}

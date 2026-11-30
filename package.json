@@ -1,12 +1,19 @@
 {
-  "name": "eleventy_project",
-  "version": "1.0.0",
-  "main": ".eleventy.js",
+  "name": "kontakis",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Kontakis Auto Service website",
   "scripts": {
-    "dev": "npx eleventy --serve",
+    "dev": "eleventy --serve",
     "build": "eleventy"
   },
+  "engines": {
+    "node": ">=22"
+  },
   "dependencies": {
-    "@11ty/eleventy": "^0.12.1"
+    "@11ty/eleventy": "^3.1.8",
+    "@fontsource/fira-sans": "^5.3.0",
+    "@fontsource/fira-sans-extra-condensed": "^5.3.0",
+    "bootstrap": "^5.3.9"
   }
 }

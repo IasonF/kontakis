@@ -1,149 +1,154 @@
+{%- set pageTitle = metaTitle or ((title ~ " | " ~ site.name) if title else site.name) -%}
+{%- set pageDescription = description or site.description -%}
+{%- set canonical = site.url ~ page.url -%}
 <!DOCTYPE html>
-<html lang="zxx">
+<html lang="el">
   <head>
-    <meta name="description" content="Συνεργείο αυτοκινήτων στο Μοσχάτο. Ο Σπύρος Κοντάκης προσφέρει επαγγελματικές υπηρεσίες συντήρησης και επισκευής αυτοκινήτων.">
-    <title>Kontakis | Συνεργείο αυτοκινήτων </title>
-    <meta name="generator" content="Eleventy">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ pageTitle }}</title>
+    <meta name="description" content="{{ pageDescription }}">
+    {%- if noindex %}
+    <meta name="robots" content="noindex">
+    {%- else %}
+    <link rel="canonical" href="{{ canonical }}">
+    {%- endif %}
+    <meta name="theme-color" content="#231F20">
 
-    <!-- mobile responsive meta -->
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1, maximum-scale=1"
-    />
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="el_GR">
+    <meta property="og:site_name" content="{{ site.name }}">
+    <meta property="og:title" content="{{ pageTitle }}">
+    <meta property="og:description" content="{{ pageDescription }}">
+    <meta property="og:url" content="{{ canonical }}">
+    <meta property="og:image" content="{{ site.url }}{{ site.image }}">
 
-    <!-- Slick Carousel -->
-    <link rel="stylesheet" href="/assets/vendor/slick/slick.css" />
-    <link rel="stylesheet" href="/assets/vendor/slick/slick-theme.css" />
-    <!-- Font Awesome -->
-    <link
-      rel="stylesheet"
-      href="/assets/vendor/font-awesome/css/font-awesome.min.css"
-    />
-    <!-- Bootstrap -->
-    <link rel="stylesheet" href="/assets/vendor/bootstrap/bootstrap.min.css" />
-    <!-- Stylesheets -->
-    <link href="/assets/css/style.css" rel="stylesheet" />
+    <link rel="preload" href="/assets/fonts/fira-sans-greek-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/fonts/fira-sans-extra-condensed-greek-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/assets/vendor/bootstrap/bootstrap.min.css">
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="icon" href="/assets/images/favIcon.png" type="image/png">
 
-    <!--Favicon-->
-    <link rel="shortcut icon" href="/assets/images/favIcon.png" type="image/x-icon" />
-    <link rel="icon" href="/assets/images/favIcon.png" type="image/x-icon" />
+    {%- if page.url == "/" %}
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "AutoRepair",
+      "name": "{{ site.name }}",
+      "description": "{{ site.description }}",
+      "url": "{{ site.url }}/",
+      "image": "{{ site.url }}{{ site.image }}",
+      "logo": "{{ site.url }}/assets/images/kontakis-logo.svg",
+      "telephone": ["{{ site.phones[0].tel }}", "{{ site.phones[1].tel }}"],
+      "email": "{{ site.email }}",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "{{ site.address.street }}",
+        "postalCode": "{{ site.address.postcode }}",
+        "addressLocality": "{{ site.address.city }}",
+        "addressCountry": "{{ site.address.country }}"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": {{ site.geo.lat }},
+        "longitude": {{ site.geo.lng }}
+      },
+      "hasMap": "{{ site.mapsLink }}"
+    }
+    </script>
+    {%- endif %}
   </head>
 
   <body>
-  {% block navbar %}
-    <nav class="navbar navbar-expand-lg site-navigation">
-      <div class="container">
+    <a class="skip-link" href="#main">Μετάβαση στο περιεχόμενο</a>
+
+    <header class="site-header">
+      <nav class="navbar navbar-expand-lg container" aria-label="Κύρια πλοήγηση">
         <a class="navbar-brand" href="/">
-          <img src="{{nav.navLogo}}" alt="nav-logo" />
+          <img src="/assets/images/kontakis-logo.svg" alt="Kontakis Auto Service, αρχική σελίδα" width="150" height="40">
         </a>
-        <button
-          class="navbar-toggler collapsed"
-          type="button"
-          data-toggle="collapse"
-          data-target="#sitenavbar"
-        >
+        <button class="navbar-toggler" type="button" aria-controls="sitenavbar" aria-expanded="false" aria-label="Άνοιγμα μενού">
           <span class="icon-bar"></span>
           <span class="icon-bar"></span>
           <span class="icon-bar"></span>
         </button>
-
         <div class="collapse navbar-collapse" id="sitenavbar">
-          <ul class="navbar-nav ml-auto main-nav">
-          {% for i in range(0, nav.navLinks.length) %}
+          <ul class="navbar-nav ms-auto">
+            {%- for link in nav.links %}
+            {%- set isCurrent = (page.url == link.url) or (link.url != "/" and page.url.startsWith(link.url)) %}
             <li class="nav-item">
-              {% if nav.navLinks[i] == "home" %}
-                <a class="nav-link" href="/">{{nav.navLinksText[i]}}</a>
-              {% else %}
-                <a class="nav-link" href="/{{nav.navLinks[i]}}">{{nav.navLinksText[i]}}</a>
-              {% endif %}
+              <a class="nav-link" href="{{ link.url }}"{% if isCurrent %} aria-current="page"{% endif %}>{{ link.text }}</a>
             </li>
-            {% endfor %}
-            <li class="nav-item">
-              <a class="nav-link btn btn-sm btn-primary btn-sm-rounded" href="/{{nav.navBtnLink}}">
-                <span class="btn-area">
-                  <span data-text="{{nav.navBtnText}}">
-                    {{nav.navBtnText}}
-                  </span>
-                </span>
-              </a>
-            </li>
+            {%- endfor %}
           </ul>
+          <a class="button button--primary nav-call" href="tel:{{ site.phones[0].tel }}">{{ site.phones[0].display }}</a>
         </div>
-      </div>
-    </nav>
-  {% endblock %}
+      </nav>
+    </header>
 
-  {% block content %}
-    {{content | safe}}
-  {% endblock %}
+    <main id="main">
+      {% block content %}
+        {{ content | safe }}
+      {% endblock %}
+    </main>
 
-  {% block workTogether %}
-    <section class="site-cta">
+    {% block workTogether %}
+    <section class="site-cta" aria-labelledby="cta-title">
       <div class="container">
-        <div class="row">
-          <div class="col-12 text-center">
-            <h1 class="site-cta-title">{{workTogether.heading}}</h1>
-            <ul class="site-cta-buttons">
-              <li>
-                <a href="/{{workTogether.submitBtn.btnLink}}" class="btn btn-secondary">
-                  <span class="btn-area">
-                    <span data-text="{{workTogether.submitBtn.btnText}}">
-                      {{workTogether.submitBtn.btnText}}
-                    </span>
-                  </span>
-                </a>
-              </li>
-              <li>
-                <a href="/{{workTogether.convBtn.btnLink}}" class="btn btn-primary">
-                  <span class="btn-area">
-                    <span data-text="{{workTogether.convBtn.btnText}}">
-                      {{workTogether.convBtn.btnText}}
-                    </span>
-                  </span>
-                </a>
-              </li>
-            </ul>
+        <div class="row align-items-end g-4">
+          <div class="col-lg-7">
+            <h2 id="cta-title">{{ workTogether.heading }}</h2>
+            <p>{{ workTogether.text }}</p>
+          </div>
+          <div class="col-lg-5">
+            <div class="actions justify-content-lg-end">
+              <a class="button button--primary" href="tel:{{ site.phones[0].tel }}">Κλήση {{ site.phones[0].display }}</a>
+              <a class="button button--light" href="{{ workTogether.formBtn.btnLink }}">{{ workTogether.formBtn.btnText }}</a>
+            </div>
           </div>
         </div>
       </div>
     </section>
-  {% endblock %}
+    {% endblock %}
 
-{% block footer %}
-<footer class="site-footer">
-  <div class="container">
-    <div class="row">
-      <div class="col-lg-6 col-md-12">
-        <div class="site-footer-contact">
-          <h5 class="site-footer-title">{{footer.contactsHeading}}</h5>
-          <p>
-            <a href="{{footer.contactsInfo[0].link}}" target="_blank">{{footer.contactsInfo[0].text}}</a><br>
-            <a href="{{footer.contactsInfo[1].link}}">{{footer.contactsInfo[1].text}}</a><br>
-            <a href="{{footer.contactsInfo[2].link}}">{{footer.contactsInfo[2].text}}</a><br>
-            <a href="{{footer.contactsInfo[3].link}}">{{footer.contactsInfo[3].text}}</a><br>
-          </p>
+    <footer class="site-footer">
+      <div class="container">
+        <div class="row g-5">
+          <div class="col-lg-4">
+            <h2 class="footer-title">Στοιχεία επικοινωνίας</h2>
+            <address class="footer-address">
+              <a href="{{ site.mapsLink }}" target="_blank" rel="noopener">{{ site.address.street }}<br>{{ site.address.postcode }} {{ site.address.city }}</a>
+            </address>
+            <dl class="contact-list">
+              {%- for phone in site.phones %}
+              <dt>{{ phone.label }}</dt>
+              <dd><a href="tel:{{ phone.tel }}">{{ phone.display }}</a></dd>
+              {%- endfor %}
+              <dt>Email</dt>
+              <dd><a href="mailto:{{ site.email }}">{{ site.email }}</a></dd>
+            </dl>
+          </div>
+          <div class="col-lg-8">
+            <div class="footer-map">
+              <iframe
+                title="Χάρτης: {{ site.name }}, {{ site.address.street }}, {{ site.address.city }}"
+                src="{{ site.mapsEmbed }}"
+                width="800"
+                height="320"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+          </div>
         </div>
+        <p class="footer-bottom">© {{ year }} {{ site.name }}, {{ site.address.city }}</p>
       </div>
-      <div class="col-lg-6 col-md-12">
-        <div class="site-footer-map">
-          <iframe
-            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3153.019284634123!2d23.678123!3d37.945123!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14a1a2b3c4d5e6f7%3A0x8a9b0c1d2e3f4g5h!2sAg.%20Saranta%204%2C%20Moschato%20123%2056%2C%20Greece!5e0!3m2!1sen!2sus!4v1634567890123!5m2!1sen!2sus"
-            width="100%"
-            height="250"
-            style="border:0;"
-            allowfullscreen=""
-            loading="lazy">
-          </iframe>
-        </div>
-      </div>
+    </footer>
+
+    <div class="mobile-actions d-lg-none">
+      <a href="tel:{{ site.phones[0].tel }}">Κλήση</a>
+      <a href="{{ site.mapsLink }}" target="_blank" rel="noopener">Οδηγίες</a>
     </div>
-  </div>
-</footer>
-{% endblock %}
-    <!-- <script src="js/vendor.js"></script> -->
-    <script src="/assets/vendor/jQuery/jquery.min.js"></script>
-    <script src="/assets/vendor/bootstrap/bootstrap.min.js"></script>
-    <script src="/assets/js/script.js"></script>
+
+    <script src="/assets/js/script.js" defer></script>
   </body>
 </html>

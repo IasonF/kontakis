@@ -1,8 +1,6 @@
 ---
-layout: layouts/portfolio.njk
-pagination:
-  data: collections.portfolios
-  size: 3
-  alias: portfolios
+layout: "layouts/portfolio.njk"
+title: "Υπηρεσίες"
+description: "Υπηρεσίες συνεργείου στο Μοσχάτο: service και ΚΤΕΟ, μηχανικές επισκευές, καύσιμα και καυσαέρια, διάγνωση και ηλεκτρολογικά, φρένα και ανάρτηση, φανοποιία και βαφές."
+heading: "Προσέχουμε το όχημά σας για να απολαμβάνετε την οδήγηση"
 ---
-# Προσέχουμε το <span>όχημα</span> σας για να απολαμβάνετε την <span>οδήγηση</span>

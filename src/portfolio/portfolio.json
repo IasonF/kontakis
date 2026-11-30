@@ -1,4 +1,4 @@
 {
-  "layout":"layouts/projectSingle",
-  "tags":"portfolios"
+  "layout": "layouts/projectSingle.njk",
+  "tags": "portfolios"
 }
